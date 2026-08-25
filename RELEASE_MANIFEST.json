@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-08-21T06:08:58Z",
+  "generated_at_utc": "2026-08-25T05:33:21Z",
   "manifest": {
     "path": "RELEASE_MANIFEST.json",
     "status": "self-excluded",
@@ -8,7 +8,7 @@
   },
   "summary": {
     "file_count": 117,
-    "total_bytes": 974767,
+    "total_bytes": 974912,
     "category_counts": {
       "configuration": 14,
       "documentation": 5,
@@ -47,7 +47,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "203cf35c91a7318bb58612034fe67faac6c00c869ec03b6d9c77acb991c13687",
+      "sha256": "81516f1f216ae4f0e117a70d89dad1b523aa48f8ec574b9f4f90d73b3605fcb4",
       "category": "documentation"
     },
     {

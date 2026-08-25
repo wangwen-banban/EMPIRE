@@ -13,7 +13,7 @@ Under a unified training and evaluation protocol, EMPIRE achieves an MPJPE of **
 
 ## Paper
 
-- ArXiv: Coming Soon
+- Paper: [EMPIRE: Explicit Manipulation Planning as a Learnable Intermediate Representation for Egocentric Hand-Motion Forecasting](https://arxiv.org/abs/2608.22449)
 
 ## Dataset
 
