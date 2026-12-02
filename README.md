@@ -2,6 +2,8 @@
 
 **Explicit Manipulation Planning as a Learnable Intermediate Representation for Egocentric Hand-Motion Forecasting**
 
+**Accepted at AAAI 2027.** Read the [paper on arXiv](https://arxiv.org/abs/2608.22449).
+
 Forecasting dexterous hand motions from egocentric observations is fundamental to intelligent interactive systems. Existing vision-language approaches typically map observations directly to future motions, overlooking the manipulation process that governs hand-object interactions. EMPIRE addresses this limitation by introducing explicit manipulation planning as a learnable intermediate representation for egocentric hand-motion forecasting.
 
 EMPIRE follows a two-stage **plan-then-act** framework:
@@ -17,7 +19,7 @@ Under a unified training and evaluation protocol, EMPIRE achieves an MPJPE of **
 
 ## Dataset
 
-Dataset: **Coming Soon**.
+**EMPIRE-651K (in preparation)** is our training set of 650,910 annotated motion windows from EgoDex Parts 1–5. The planned release is **train-only**: it does not include held-out test videos, annotations, or evaluation predictions. No public dataset download is available yet.
 
 The loader accepts the documented VITRA-1M-compatible layout and its generic legacy runtime layout. See [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) for index arrays, episode metadata, video layout, and the versioned predicted-plan sidecar ABI. Synthetic Hugging Face-style and legacy fixtures exercise the complete FrameDataset, statistics-summary, and evaluation-loading paths without downloading a dataset.
 
