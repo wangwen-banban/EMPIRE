@@ -19,7 +19,7 @@ Under a unified training and evaluation protocol, EMPIRE achieves an MPJPE of **
 
 ## Dataset
 
-**EMPIRE-651K (in preparation)** is our training set of 650,910 annotated motion windows from EgoDex Parts 1–5. The planned release is **train-only**: it does not include held-out test videos, annotations, or evaluation predictions. No public dataset download is available yet.
+**EMPIRE-651K (in preparation)** contains annotations for 650,910 training windows from EgoDex Parts 1–5: bimanual motion, camera parameters, per-hand captions, and reference and predicted manipulation plans. We will release **training annotations only**. RGB footage is referenced by its original EgoDex training path and must be obtained separately. Held-out test data and evaluation predictions are not included. No public dataset download is available yet.
 
 The loader accepts the documented VITRA-1M-compatible layout and its generic legacy runtime layout. See [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) for index arrays, episode metadata, video layout, and the versioned predicted-plan sidecar ABI. Synthetic Hugging Face-style and legacy fixtures exercise the complete FrameDataset, statistics-summary, and evaluation-loading paths without downloading a dataset.
 
