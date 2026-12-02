@@ -23,7 +23,9 @@ The full-data checkpoint used for the paper's 84.53 mm EgoDex MPJPE result (step
 
 ## Dataset
 
-**EMPIRE-651K (in preparation)** contains annotations for 650,910 training windows from EgoDex Parts 1–5: bimanual motion, camera parameters, per-hand captions, and reference and predicted manipulation plans. We will release **training annotations only**. RGB footage is referenced by its original EgoDex training path and must be obtained separately. Held-out test data and evaluation predictions are not included. No public dataset download is available yet.
+[**Download EMPIRE-651K on Hugging Face**](https://huggingface.co/datasets/LBanBan/EMPIRE-651K). The public release contains per-hand captions, reference plans, predicted plans, and window identifiers for **650,910 training windows** from EgoDex Parts 1–5. It does not include RGB footage, fitted hand motion, camera trajectories, MANO assets, or held-out evaluation data.
+
+To train on 3D motion, obtain EgoDex and MANO from their providers and follow the [local reconstruction guide](https://huggingface.co/datasets/LBanBan/EMPIRE-651K/blob/main/README.md). The accompanying [fitting script](https://huggingface.co/datasets/LBanBan/EMPIRE-651K/blob/main/fit_mano.py) converts the licensed inputs and released text into the runtime dataset expected by EMPIRE.
 
 The loader accepts the documented VITRA-1M-compatible layout and its generic legacy runtime layout. See [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) for index arrays, episode metadata, video layout, and the versioned predicted-plan sidecar ABI. Synthetic Hugging Face-style and legacy fixtures exercise the complete FrameDataset, statistics-summary, and evaluation-loading paths without downloading a dataset.
 
