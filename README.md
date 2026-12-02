@@ -17,6 +17,10 @@ Under a unified training and evaluation protocol, EMPIRE achieves an MPJPE of **
 
 - Paper: [EMPIRE: Explicit Manipulation Planning as a Learnable Intermediate Representation for Egocentric Hand-Motion Forecasting](https://arxiv.org/abs/2608.22449)
 
+## Checkpoint
+
+The full-data checkpoint used for the paper's 84.53 mm EgoDex MPJPE result (step 40,684) has been uploaded to Hugging Face for private author review. The weights are not yet publicly available.
+
 ## Dataset
 
 **EMPIRE-651K (in preparation)** contains annotations for 650,910 training windows from EgoDex Parts 1–5: bimanual motion, camera parameters, per-hand captions, and reference and predicted manipulation plans. We will release **training annotations only**. RGB footage is referenced by its original EgoDex training path and must be obtained separately. Held-out test data and evaluation predictions are not included. No public dataset download is available yet.
