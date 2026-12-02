@@ -1,8 +1,35 @@
-# EMPIRE
+<div align="center">
 
-**Explicit Manipulation Planning as a Learnable Intermediate Representation for Egocentric Hand-Motion Forecasting**
+<h1>EMPIRE</h1>
 
-**Accepted at AAAI 2027.** Read the [paper on arXiv](https://arxiv.org/abs/2608.22449).
+<p><strong>Explicit Manipulation Planning as a Learnable Intermediate Representation for Egocentric Hand-Motion Forecasting</strong></p>
+
+<p><strong>Accepted at AAAI 2027.</strong> Read the <a href="https://arxiv.org/abs/2608.22449">paper on arXiv</a>.</p>
+
+<p>
+  <a href="https://arxiv.org/abs/2608.22449"><strong>Paper</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://huggingface.co/datasets/LBanBan/EMPIRE-651K"><strong>HF Training Set</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://huggingface.co/LBanBan/EMPIRE"><strong>HF Model Weights</strong> (Private / author review)</a>
+</p>
+
+<p><sub>
+  <a href="#overview">Overview</a> &middot;
+  <a href="#checkpoint">Checkpoint</a> &middot;
+  <a href="#dataset">Dataset</a> &middot;
+  <a href="#installation">Installation</a> &middot;
+  <a href="#training">Training</a> &middot;
+  <a href="#evaluation">Evaluation</a> &middot;
+  <a href="#acknowledgements">Acknowledgements</a> &middot;
+  <a href="#licensing">Licensing</a>
+</sub></p>
+
+</div>
+
+---
+
+## Overview
 
 Forecasting dexterous hand motions from egocentric observations is fundamental to intelligent interactive systems. Existing vision-language approaches typically map observations directly to future motions, overlooking the manipulation process that governs hand-object interactions. EMPIRE addresses this limitation by introducing explicit manipulation planning as a learnable intermediate representation for egocentric hand-motion forecasting.
 
@@ -13,11 +40,13 @@ EMPIRE follows a two-stage **plan-then-act** framework:
 
 Under a unified training and evaluation protocol, EMPIRE achieves an MPJPE of **84.53 mm** and a finger-relative error of **38.97 mm** on the held-out EgoDex benchmark. This repository provides the official implementation, training recipes, and evaluation code for EMPIRE.
 
-## Paper
+### Paper
 
 - Paper: [EMPIRE: Explicit Manipulation Planning as a Learnable Intermediate Representation for Egocentric Hand-Motion Forecasting](https://arxiv.org/abs/2608.22449)
 
 ## Checkpoint
+
+- HF Model Weights (Private / author review): [LBanBan/EMPIRE](https://huggingface.co/LBanBan/EMPIRE)
 
 The full-data checkpoint used for the paper's 84.53 mm EgoDex MPJPE result (step 40,684) has been uploaded to Hugging Face for private author review. The weights are not yet publicly available.
 
@@ -44,7 +73,7 @@ Granular `model`, `data`, `depth`, `train`, and `eval` extras remain available. 
 
 Some evaluation paths also require a separately installed `manopth` implementation. MANO model assets have their own terms and must be obtained by the user; set `MANO_MODEL_PATH` rather than placing assets in this repository.
 
-## Required environment
+### Required environment
 
 The public JSON recipes use these variables:
 
@@ -57,7 +86,9 @@ The public JSON recipes use these variables:
 
 Unset variables produce a clear error when a config is loaded. Model backbones use the public Hugging Face IDs `google/paligemma2-3b-mix-224` and `depth-anything/DA3METRIC-LARGE`, not local snapshot paths.
 
-## Compute dataset statistics
+## Training
+
+### Compute dataset statistics
 
 Dataset statistics must be generated **before Stage I training**. For the documented Hugging Face-style layout, the loader expects them at `<DATA_ROOT>/<DATASET_NAME>/statistics.json`.
 
@@ -69,7 +100,7 @@ bash scripts/compute_statistic.sh
 
 To write to a different location, set `STATISTICS_OUTPUT` explicitly and make the corresponding loader configuration point to that file. Object-aware statistics can be computed with `scripts/compute_statistic_with_obj.sh`.
 
-## Training
+### Training stages
 
 Stage I:
 
@@ -89,7 +120,10 @@ Both recipes are fresh-start recipes (`resume=false`). Stage I runs for 10,171 o
 
 See [docs/stage2_training_checkpoint_and_freeze_guide.md](docs/stage2_training_checkpoint_and_freeze_guide.md), [docs/lr_schedule_config.md](docs/lr_schedule_config.md), and [docs/flow_matching_dit_usage.md](docs/flow_matching_dit_usage.md).
 
-## Paper-table configurations
+### Paper-table configurations
+
+<details>
+<summary>Ablation recipes and configuration evidence</summary>
 
 The files under `empire/configs/ablations/` correspond only to reported comparisons:
 
@@ -107,6 +141,8 @@ Configuration evidence for the two plan comparisons is explicit:
 | Supplementary predicted plan | `predicted_plan` has the same architecture, data, checkpoint, depth, batch, and schedule as `ground_truth_plan`; only `task_name`, `train_dataset.cot_source=predicted`, and `train_dataset.predicted_plan_sidecar` differ. |
 
 `tests/test_public_configs.py` recursively enforces the supplementary pair equality after removing those three plan-source ABI fields.
+
+</details>
 
 ## Evaluation
 
