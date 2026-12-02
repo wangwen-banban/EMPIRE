@@ -23,7 +23,7 @@ The full-data checkpoint used for the paper's 84.53 mm EgoDex MPJPE result (step
 
 ## Dataset
 
-[**Download EMPIRE-651K on Hugging Face**](https://huggingface.co/datasets/LBanBan/EMPIRE-651K). The public release contains per-hand captions, reference plans, predicted plans, and window identifiers for **650,910 training windows** from EgoDex Parts 1–5. It does not include RGB footage, fitted hand motion, camera trajectories, MANO assets, or held-out evaluation data.
+[**EMPIRE-651K on Hugging Face**](https://huggingface.co/datasets/LBanBan/EMPIRE-651K) consists of per-hand captions, video-derived reference plans, and identifiers for **650,910 training windows** from EgoDex Parts 1–5. Stage I planner predictions for Stage II training must be generated locally. RGB footage, fitted hand motion, camera trajectories, MANO assets, and held-out evaluation data are not distributed.
 
 To train on 3D motion, obtain EgoDex and MANO from their providers and follow the [local reconstruction guide](https://huggingface.co/datasets/LBanBan/EMPIRE-651K/blob/main/README.md). The accompanying [fitting script](https://huggingface.co/datasets/LBanBan/EMPIRE-651K/blob/main/fit_mano.py) converts the licensed inputs and released text into the runtime dataset expected by EMPIRE.
 
