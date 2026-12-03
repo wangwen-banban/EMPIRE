@@ -11,7 +11,7 @@
   &nbsp;&middot;&nbsp;
   <a href="https://huggingface.co/datasets/LBanBan/EMPIRE-651K"><strong>HF Training Set</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://huggingface.co/LBanBan/EMPIRE"><strong>HF Model Weights</strong> (Private / author review)</a>
+  <a href="https://huggingface.co/LBanBan/EMPIRE"><strong>HF Model Weights</strong></a>
 </p>
 
 <p><sub>
@@ -46,9 +46,7 @@ Under a unified training and evaluation protocol, EMPIRE achieves an MPJPE of **
 
 ## Checkpoint
 
-- HF Model Weights (Private / author review): [LBanBan/EMPIRE](https://huggingface.co/LBanBan/EMPIRE)
-
-The full-data checkpoint used for the paper's 84.53 mm EgoDex MPJPE result (step 40,684) has been uploaded to Hugging Face for private author review. The weights are not yet publicly available.
+Full-data EMPIRE model weights: [LBanBan/EMPIRE](https://huggingface.co/LBanBan/EMPIRE).
 
 ## Dataset
 
@@ -116,7 +114,7 @@ torchrun --nproc_per_node=8 scripts/train.py \
   --config empire/configs/train_stage2_actor.json
 ```
 
-Both recipes are fresh-start recipes (`resume=false`). Stage I runs for 10,171 optimizer steps at planner learning rate `1e-5`; Stage II runs for 40,684 steps at actor learning rate `1e-4`. The global batch size is 64 in both stages.
+Both recipes are fresh-start recipes (`resume=false`). Stage I uses planner learning rate `1e-5`; Stage II uses actor learning rate `1e-4`. The global batch size is 64 in both stages.
 
 See [docs/stage2_training_checkpoint_and_freeze_guide.md](docs/stage2_training_checkpoint_and_freeze_guide.md), [docs/lr_schedule_config.md](docs/lr_schedule_config.md), and [docs/flow_matching_dit_usage.md](docs/flow_matching_dit_usage.md).
 
@@ -136,8 +134,8 @@ Configuration evidence for the two plan comparisons is explicit:
 
 | Reported comparison | Recipe evidence |
 | --- | --- |
-| Table 4 `+ motion plan` | `plan_conditioning` is the no-depth pilot (`use_depth=false`) with plan-span cross-attention (`train_dataset.use_cot=true`, `cot_condition_span=true`, `condition_mode=vlm_cross_attention`), DiT-B, batch `8` / global batch `64`, and `20,000` steps. It is therefore not a renamed full-data GT-plan recipe. |
-| Supplementary GT plan | `ground_truth_plan` uses the full Stage II conditions: DiT-B flow matching, depth concatenation, 60 frames, batch `4` / global batch `64`, four epochs / `40,684` steps, and annotation plans (no `cot_source` override). |
+| Table 4 `+ motion plan` | `plan_conditioning` is the no-depth pilot (`use_depth=false`) with plan-span cross-attention (`train_dataset.use_cot=true`, `cot_condition_span=true`, `condition_mode=vlm_cross_attention`), DiT-B, and batch `8` / global batch `64`. It is therefore not a renamed full-data GT-plan recipe. |
+| Supplementary GT plan | `ground_truth_plan` uses the full Stage II conditions: DiT-B flow matching, depth concatenation, 60 frames, batch `4` / global batch `64`, and annotation plans (no `cot_source` override). |
 | Supplementary predicted plan | `predicted_plan` has the same architecture, data, checkpoint, depth, batch, and schedule as `ground_truth_plan`; only `task_name`, `train_dataset.cot_source=predicted`, and `train_dataset.predicted_plan_sidecar` differ. |
 
 `tests/test_public_configs.py` recursively enforces the supplementary pair equality after removing those three plan-source ABI fields.
